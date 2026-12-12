@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Register a face{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Enrollment</p>
+    <h1>Register a face</h1>
+    <p class="muted">One person, one face per frame, {{ min_frames }}–{{ max_frames }} frames. Only 128-number encodings are stored.</p>
+  </div>
+</section>
+
+<section class="register-grid">
+  <article class="card">
+    <header class="card-head"><h2>1 · Person details</h2></header>
+    <form id="register-form" autocomplete="off">
+      <label class="field">
+        <span>Full name *</span>
+        <input type="text" name="name" id="name" maxlength="80" required placeholder="e.g. Ayesha Khan">
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span>Employee / student ID</span>
+          <input type="text" name="employee_id" id="employee_id" maxlength="40" placeholder="optional, must be unique">
+        </label>
+        <label class="field">
+          <span>Department</span>
+          <input type="text" name="department" id="department" maxlength="80" placeholder="optional">
+        </label>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="consent" id="consent" required>
+        <span>I consent to my face being converted into a mathematical encoding for attendance.
+          The encoding is stored locally; <strong>no photos are saved</strong>. Consent is timestamped.</span>
+      </label>
+
+      <div class="form-error" id="form-error" hidden></div>
+
+      <button class="btn btn-primary btn-block" id="btn-capture" type="submit">
+        Capture {{ min_frames }}–{{ max_frames }} frames
+      </button>
+      <p class="muted small capture-hint">Look straight at the camera in even light. Keep other people out of frame.</p>
+    </form>
+
+    <div class="capture-progress" id="capture-progress" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <div>
+        <strong>Capturing encodings…</strong>
+        <p class="muted small" id="progress-text">Hold still for a few seconds.</p>
+      </div>
+    </div>
+
+    <div class="success-panel" id="success-panel" hidden>
+      <h3 id="success-title">Registered</h3>
+      <p id="success-body"></p>
+      <div class="head-actions">
+        <a class="btn btn-soft btn-sm" href="{{ url_for('live.page') }}">Open live camera</a>
+        <button class="btn btn-ghost btn-sm" id="btn-another" type="button">Register another</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <header class="card-head"><h2>2 · Camera preview</h2><span class="pill pill-off" id="cam-pill">starting…</span></header>
+    <div class="camera-stage compact">
+      <img id="feed" alt="Registration camera preview">
+      <div class="camera-placeholder" id="camera-placeholder">
+        <p class="camera-title">Starting camera…</p>
+        <p class="muted">Allow access if Windows asks.</p>
+      </div>
+    </div>
+    <ul class="checklist">
+      <li>Exactly one face in every frame — multiple faces abort the capture.</li>
+      <li>{{ min_frames }} minimum usable frames; up to {{ max_frames }} are stored.</li>
+      <li>Consent timestamp and audit entry are written with the user.</li>
+      <li>Raw frames are discarded immediately after encoding.</li>
+    </ul>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

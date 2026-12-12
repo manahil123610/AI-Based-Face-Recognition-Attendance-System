@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+
+# --- Secrets / local config ---
+.env
+*.env
+!.env.example
+
+# --- Database and facial data (NEVER commit) ---
+instance/
+*.db
+*.sqlite
+*.sqlite3
+*.npy
+*.pkl
+
+# --- Exports / runtime output ---
+exports/
+reports/*.csv
+*.log
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- OpenCode / AI tooling ---
+.opencode/

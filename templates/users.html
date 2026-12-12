@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">People</p>
+    <h1>Users</h1>
+    <p class="muted">Profiles, face encodings and consent. Deleting a user removes all of their data.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{{ url_for('register.page') }}">Register a face</a>
+    <a class="btn btn-ghost" href="{{ url_for('reports.page') }}">Reports</a>
+  </div>
+</section>
+
+<section class="card">
+  <header class="card-head">
+    <h2>All users</h2>
+    <span class="muted small">{{ users|length }} total</span>
+  </header>
+  {% set next_url = url_for('users.page') %}
+  {% include "_add_user.html" %}
+  {% include "_users_table.html" %}
+</section>
+{% endblock %}

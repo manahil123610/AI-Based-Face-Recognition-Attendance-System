@@ -1,0 +1,53 @@
+{% if users %}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th><th>Employee ID</th><th>Department</th><th>Encodings</th>
+        <th>Consent</th><th>Days marked</th><th class="th-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for user in users %}
+      <tr>
+        <td>
+          <strong>{{ user.name }}</strong>
+          {% if not user.active %}<span class="badge badge-inactive">inactive</span>{% endif %}
+        </td>
+        <td class="mono">{{ user.employee_id or '—' }}</td>
+        <td>{{ user.department or '—' }}</td>
+        <td>
+          {% if user.encodings %}
+            <span class="badge badge-present">{{ user.encodings }} frames</span>
+          {% else %}
+            <span class="badge badge-absent">none yet</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if user.consented %}
+            <span class="badge badge-present">on file</span>
+          {% else %}
+            <span class="badge badge-absent">missing</span>
+          {% endif %}
+        </td>
+        <td class="mono">{{ user.days_marked }}</td>
+        <td class="row-actions">
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('users.edit', user_id=user.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('users.delete', user_id=user.id) }}" class="inline"
+                onsubmit='return confirmSubmit("Delete " + {{ user.name|tojson }} + " and all face encodings, consent and attendance?");'>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ next_url }}">
+            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="empty">
+    <p>No users yet.</p>
+    <p class="muted">Add a profile above, or use Register to capture a face and create the profile in one step.</p>
+  </div>
+{% endif %}

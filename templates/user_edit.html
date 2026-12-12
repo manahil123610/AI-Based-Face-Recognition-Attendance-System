@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Edit user{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">People</p>
+    <h1>Edit {{ user.name }}</h1>
+    <p class="muted">Changing a name or ID does not alter stored encodings. Deactivating hides the user from recognition.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('users.page') }}">Back to users</a>
+  </div>
+</section>
+
+<section class="card form-card">
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">
+      <span>Full name *</span>
+      <input type="text" name="name" value="{{ user.name }}" maxlength="80" required>
+    </label>
+    <div class="form-row">
+      <label class="field">
+        <span>Employee ID</span>
+        <input type="text" name="employee_id" value="{{ user.employee_id or '' }}" maxlength="40" placeholder="optional, unique">
+      </label>
+      <label class="field">
+        <span>Department</span>
+        <input type="text" name="department" value="{{ user.department or '' }}" maxlength="80" placeholder="optional">
+      </label>
+    </div>
+    <label class="checkbox-row">
+      <input type="checkbox" name="active" {{ 'checked' if user.active }}>
+      <span>Active — include this user in recognition and reports. Inactive users keep their data but are ignored.</span>
+    </label>
+    <div class="head-actions section-gap">
+      <button class="btn btn-primary" type="submit">Save changes</button>
+      <a class="btn btn-ghost" href="{{ url_for('users.page') }}">Cancel</a>
+    </div>
+    <p class="muted small">Added {{ user.created_at }} · {{ user.id }} in the database. Face encodings are managed by the Register page.</p>
+  </form>
+</section>
+{% endblock %}

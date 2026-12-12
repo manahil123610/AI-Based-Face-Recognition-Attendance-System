@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1>Dashboard</h1>
+    <p class="muted">Today is {{ today }}. Recognition and all data stay on this machine.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{{ url_for('live.page') }}">Open live camera</a>
+    <a class="btn btn-soft" href="{{ url_for('register.page') }}">Register a face</a>
+    <a class="btn btn-ghost" href="{{ url_for('reports.page') }}">Reports</a>
+  </div>
+</section>
+
+<section class="stat-grid">
+  <article class="stat-card">
+    <span class="stat-label">Total users</span>
+    <strong class="stat-value">{{ stats.users }}</strong>
+    <span class="stat-foot">{{ stats.active }} active · {{ stats.encodings }} encodings</span>
+  </article>
+  <article class="stat-card accent-green">
+    <span class="stat-label">Present today</span>
+    <strong class="stat-value">{{ stats.present_today }}</strong>
+    <span class="stat-foot">one record per user per day</span>
+  </article>
+  <article class="stat-card accent-amber">
+    <span class="stat-label">Absent today</span>
+    <strong class="stat-value">{{ stats.absent_today }}</strong>
+    <span class="stat-foot">active users with no record</span>
+  </article>
+  <article class="stat-card accent-slate">
+    <span class="stat-label">Consent on file</span>
+    <strong class="stat-value">{{ stats.consented }}</strong>
+    <span class="stat-foot">timestamped at registration</span>
+  </article>
+</section>
+
+<section class="card section-gap">
+  <header class="card-head">
+    <div>
+      <h2>Users</h2>
+      <p class="muted small">Add, edit or delete profiles here. Delete also removes face encodings, consent and attendance.</p>
+    </div>
+    <span class="muted small">{{ users|length }} total</span>
+  </header>
+  {% set next_url = url_for('main.dashboard') %}
+  {% include "_add_user.html" %}
+  {% include "_users_table.html" %}
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <header class="card-head">
+      <h2>Attendance · {{ day }}</h2>
+      <form method="get" action="{{ url_for('main.dashboard') }}" class="date-filter">
+        <label class="field tight">
+          <span>Date</span>
+          <input type="date" name="date" value="{{ day }}" max="{{ today }}">
+        </label>
+        <button class="btn btn-soft btn-sm" type="submit">Show</button>
+      </form>
+    </header>
+    {% if rows %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Name</th><th>Check-in</th><th>Status</th><th>Method</th><th>Confidence</th></tr></thead>
+        <tbody>
+        {% for row in rows %}
+          <tr>
+            <td><strong>{{ row.name }}</strong>{% if row.employee_id %}<span class="muted small"> · {{ row.employee_id }}</span>{% endif %}</td>
+            <td class="mono">{{ row.check_in }}</td>
+            <td><span class="badge badge-{{ row.status|lower }}">{{ row.status }}</span></td>
+            <td><span class="badge badge-{{ row.method }}">{{ row.method }}</span></td>
+            <td class="mono">{{ '%.1f%%'|format(row.confidence) if row.confidence is not none else '—' }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="empty">
+        <p>No attendance recorded for {{ day }}.</p>
+        <p class="muted">Recognized users appear here after a blink. Manual entries are on the <a href="{{ url_for('attendance.page', date=day) }}">Attendance</a> page.</p>
+      </div>
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <header class="card-head"><h2>How marking works</h2></header>
+    <ol class="steps">
+      <li><span>1</span><div>A face is compared with stored encodings (tolerance 0.50).</div></li>
+      <li><span>2</span><div>A blink must be seen — eye aspect ratio drops, then recovers.</div></li>
+      <li><span>3</span><div>Attendance is inserted as <strong>Present</strong>, method <code>auto</code>.</div></li>
+      <li><span>4</span><div>A second sighting the same day returns “Already marked today”.</div></li>
+    </ol>
+    <p class="notice">Unknown faces are boxed in red, alerted on screen, and never written to the database.</p>
+    <div class="head-actions section-gap-sm">
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('attendance.page') }}">Manual entry &amp; audit</a>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('reports.page') }}">Daily / monthly reports</a>
+    </div>
+  </article>
+</section>
+{% endblock %}

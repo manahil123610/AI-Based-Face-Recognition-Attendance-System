@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error {{ code }} · FaceTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-card">
+      <p class="eyebrow">Error {{ code }}</p>
+      <h1>{{ message }}</h1>
+      <p class="muted">Go back to the <a href="{{ url_for('main.dashboard') }}">dashboard</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

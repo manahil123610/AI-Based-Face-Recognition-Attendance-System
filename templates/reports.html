@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Reports</p>
+    <h1>Daily &amp; monthly reports</h1>
+    <p class="muted">Present and absent per active user. Monthly absence is measured against weekdays elapsed in the month.</p>
+  </div>
+</section>
+
+<section class="card section-gap">
+  <header class="card-head">
+    <div>
+      <h2>Daily report · {{ date }}</h2>
+      <p class="muted small">Every active user, with missing records shown as Absent.</p>
+    </div>
+    <div class="head-actions">
+      <form method="get" action="{{ url_for('reports.page') }}" class="date-filter">
+        <input type="hidden" name="month" value="{{ month }}">
+        <label class="field tight">
+          <span>Date</span>
+          <input type="date" name="date" value="{{ date }}" max="{{ today }}">
+        </label>
+        <button class="btn btn-soft btn-sm" type="submit">Show</button>
+      </form>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('reports.daily_csv', date=date) }}">Export CSV</a>
+    </div>
+  </header>
+
+  <div class="report-summary">
+    <span><strong>{{ daily_summary.present }}</strong> present</span>
+    <span><strong>{{ daily_summary.late }}</strong> late</span>
+    <span><strong>{{ daily_summary.absent }}</strong> absent</span>
+    <span><strong>{{ daily_summary.rate }}%</strong> attendance</span>
+    {% if future %}<span class="badge badge-inactive">future date</span>{% endif %}
+  </div>
+
+  {% if daily %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Name</th><th>Employee ID</th><th>Department</th><th>Status</th><th>Check-in</th><th>Method</th><th>Confidence</th><th>Marked by</th></tr>
+      </thead>
+      <tbody>
+      {% for row in daily %}
+        <tr class="{{ 'row-absent' if row.status == 'Absent' }}">
+          <td><strong>{{ row.name }}</strong></td>
+          <td class="mono">{{ row.employee_id or '—' }}</td>
+          <td>{{ row.department or '—' }}</td>
+          <td>
+            {% if row.status in ('Present', 'Late', 'Absent') %}
+              <span class="badge badge-{{ row.status|lower }}">{{ row.status }}</span>
+            {% else %}<span class="muted">—</span>{% endif %}
+          </td>
+          <td class="mono">{{ row.check_in or '—' }}</td>
+          <td>{% if row.method %}<span class="badge badge-{{ row.method }}">{{ row.method }}</span>{% else %}—{% endif %}</td>
+          <td class="mono">{{ '%.1f%%'|format(row.confidence) if row.confidence is not none else '—' }}</td>
+          <td>{{ row.marked_by or '—' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty">
+      <p>No active users.</p>
+      <p class="muted">Add or register users first, then this report fills in automatically.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="card section-gap">
+  <header class="card-head">
+    <div>
+      <h2>Monthly report · {{ month }}</h2>
+      <p class="muted small">{{ monthly_summary.expected }} weekdays elapsed × {{ monthly|length }} user(s).</p>
+    </div>
+    <div class="head-actions">
+      <form method="get" action="{{ url_for('reports.page') }}" class="date-filter">
+        <input type="hidden" name="date" value="{{ date }}">
+        <label class="field tight">
+          <span>Month</span>
+          <input type="month" name="month" value="{{ month }}" max="{{ today[:7] }}">
+        </label>
+        <button class="btn btn-soft btn-sm" type="submit">Show</button>
+      </form>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('reports.monthly_csv', month=month) }}">Export CSV</a>
+    </div>
+  </header>
+
+  <div class="report-summary">
+    <span><strong>{{ monthly_summary.marked }}</strong> present marks</span>
+    <span><strong>{{ monthly_summary.absent }}</strong> absences</span>
+    <span><strong>{{ monthly_summary.rate }}%</strong> average attendance</span>
+  </div>
+
+  {% if monthly %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Name</th><th>Employee ID</th><th>Department</th><th>Present</th><th>Late</th><th>Absent</th><th>Attendance</th><th>Days recorded</th><th>Manual</th></tr>
+      </thead>
+      <tbody>
+      {% for row in monthly %}
+        <tr>
+          <td><strong>{{ row.name }}</strong></td>
+          <td class="mono">{{ row.employee_id or '—' }}</td>
+          <td>{{ row.department or '—' }}</td>
+          <td class="mono">{{ row.present }}</td>
+          <td class="mono">{{ row.late }}</td>
+          <td class="mono">{{ row.absent }}</td>
+          <td>
+            <div class="rate-bar" title="{{ row.rate }}%">
+              <div class="rate-fill" style="width: {{ row.rate }}%"></div>
+            </div>
+            <span class="muted small">{{ row.rate }}%</span>
+          </td>
+          <td class="mono">{{ row.recorded }}</td>
+          <td class="mono">{{ row.manual }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty"><p>No active users to report on.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

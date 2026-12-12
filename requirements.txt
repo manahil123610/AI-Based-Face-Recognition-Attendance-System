@@ -1,0 +1,35 @@
+# =========================================================================
+#  AI Face Recognition Attendance System - dependencies
+#  Tested on: Windows 11, Python 3.12.10, CPU only
+#
+#  IMPORTANT (Windows / Python 3.12):
+#  The PyPI `dlib` distribution has NO win_amd64 wheel, so
+#  `pip install face-recognition` tries to compile dlib and fails
+#  (CMake + MSVC required). We install the prebuilt `dlib-bin` wheel
+#  and then face-recognition with --no-deps.
+#
+#  Exact setup commands:
+#      python -m pip install -r requirements.txt
+#      python -m pip install dlib-bin==20.0.1.post1
+#      python -m pip install face-recognition==1.3.0 --no-deps
+#
+#  `pip install -r requirements.txt` deliberately does NOT list
+#  face-recognition, because its metadata requires the `dlib`
+#  distribution and would trigger the source build.
+# =========================================================================
+
+# Web
+Flask==3.1.3
+Werkzeug==3.1.9
+
+# Vision / recognition
+opencv-python==5.1.0.95
+numpy<3
+Pillow==12.2.0
+dlib-bin==20.0.1.post1
+face_recognition_models==0.3.0
+click>=8.1
+
+# face_recognition_models imports pkg_resources, removed in setuptools>=81.
+# Pin below 81 or imports fail with: ModuleNotFoundError: No module named 'pkg_resources'
+setuptools<81

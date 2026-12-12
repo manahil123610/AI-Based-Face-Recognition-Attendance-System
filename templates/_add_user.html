@@ -1,0 +1,26 @@
+<details class="add-panel">
+  <summary class="add-toggle">+ Add user profile</summary>
+  <form method="post" action="{{ url_for('users.add') }}" class="add-form" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <div class="add-grid">
+      <label class="field">
+        <span>Full name *</span>
+        <input type="text" name="name" maxlength="80" required placeholder="e.g. Ayesha Khan">
+      </label>
+      <label class="field">
+        <span>Employee ID</span>
+        <input type="text" name="employee_id" maxlength="40" placeholder="optional, unique">
+      </label>
+      <label class="field">
+        <span>Department</span>
+        <input type="text" name="department" maxlength="80" placeholder="optional">
+      </label>
+    </div>
+    <div class="add-actions">
+      <label class="check-inline"><input type="checkbox" name="active" checked> Active</label>
+      <button class="btn btn-primary btn-sm" type="submit">Add user</button>
+    </div>
+    <p class="muted small">A profile alone cannot be recognized — capture 5–10 face encodings for them in Register.</p>
+  </form>
+</details>

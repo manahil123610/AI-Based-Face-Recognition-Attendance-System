@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Live recognition{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Real time</p>
+    <h1>Live recognition</h1>
+    <p class="muted">Green box = registered face, red box = unknown. Attendance is inserted only after a blink.</p>
+  </div>
+  <div class="head-actions">
+    <span class="pill pill-off" id="state-pill">Camera off</span>
+  </div>
+</section>
+
+<section class="live-grid">
+  <article class="card camera-card">
+    <div class="camera-stage">
+      <img id="feed" alt="Live camera feed">
+      <div class="camera-placeholder" id="camera-placeholder">
+        <p class="camera-title">Camera is off</p>
+        <p class="muted">Click <strong>Start camera</strong> to begin recognition.</p>
+      </div>
+      <span class="live-badge" id="live-badge">OFFLINE</span>
+    </div>
+    <div class="camera-bar">
+      <button class="btn btn-primary" id="btn-start" type="button">Start camera</button>
+      <button class="btn btn-ghost" id="btn-stop" type="button" disabled>Stop</button>
+      <span class="muted small" id="camera-hint">Blink naturally once your name appears to confirm liveness.</span>
+    </div>
+  </article>
+
+  <aside class="live-side">
+    <article class="card">
+      <header class="card-head">
+        <h2>In frame</h2>
+        <span class="muted small" id="known-count">0 encodings</span>
+      </header>
+      <div id="faces" class="face-list">
+        <p class="muted small">No face in frame.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <header class="card-head">
+        <h2>Session log</h2>
+        <button class="btn btn-ghost btn-sm" id="clear-log" type="button">Clear</button>
+      </header>
+      <div id="events" class="event-list">
+        <p class="muted small">Notifications appear here.</p>
+      </div>
+    </article>
+  </aside>
+</section>
+
+<section class="card tips">
+  <h2>How to test</h2>
+  <div class="tip-grid">
+    <div>
+      <h3>1 · Enroll</h3>
+      <p>Open <a href="{{ url_for('register.page') }}">Register</a>, enter a name, tick consent and capture 5–10 frames with exactly one face in view.</p>
+    </div>
+    <div>
+      <h3>2 · Recognize</h3>
+      <p>Return here, start the camera and face it. Your green box should show your name and a confidence percentage.</p>
+    </div>
+    <div>
+      <h3>3 · Blink</h3>
+      <p>Blink once. Once the eye-aspect-ratio drop is detected, the system marks you <strong>Present</strong> and logs it below.</p>
+    </div>
+    <div>
+      <h3>4 · Duplicate</h3>
+      <p>Blink again (or reload the page). The log must say <em>“Already marked today”</em> — never a second row.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+{% endblock %}

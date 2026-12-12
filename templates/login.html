@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · FaceTrack</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark large" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/>
+            <circle cx="12" cy="10" r="3"/><path d="M6.5 19c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/>
+          </svg>
+        </span>
+        <div>
+          <h1>FaceTrack</h1>
+          <p>AI face recognition attendance</p>
+        </div>
+      </div>
+
+      <form method="post" action="{{ url_for('auth.login') }}" class="stack" autocomplete="off">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+        <label class="field">
+          <span>Admin username</span>
+          <input type="text" name="username" required autofocus autocomplete="username"
+                 value="{{ request.form.get('username', '') }}" placeholder="admin">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" required autocomplete="current-password"
+                 placeholder="••••••••">
+        </label>
+        {% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+
+      <p class="login-hint">First run? Start the app once, then run <code>python seed_admin.py</code>.</p>
+    </section>
+    <p class="login-foot">Local server · no cloud · encodings only</p>
+  </main>
+</body>
+</html>
