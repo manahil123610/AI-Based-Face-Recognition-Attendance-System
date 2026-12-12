@@ -85,6 +85,11 @@ python seed_admin.py
 Only the Werkzeug hash (`scrypt:...`) is stored; the plaintext is never saved.
 
 ---
+<img width="932" height="419" alt="image" src="https://github.com/user-attachments/assets/3479d324-d22d-464f-a1a7-6eb3ab23b9bf" />
+<img width="629" height="409" alt="image" src="https://github.com/user-attachments/assets/0dc71bb6-84e3-45da-b97d-38b0be31df72" />
+<img width="904" height="419" alt="image" src="https://github.com/user-attachments/assets/859c0bcb-c686-4506-b815-9a6c1ae71454" />
+
+
 
 ## 4. What each page does
 
