@@ -1,5 +1,5 @@
 """Flask application factory and shared helpers."""
-
+API_KEY = "abc12345"
 import secrets
 
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
